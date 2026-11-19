@@ -1,0 +1,11 @@
+import { notFound } from "next/navigation";
+import type { Locale } from "@/content/types";
+import { isLocale } from "@/i18n/config";
+
+export type LocaleParams = Promise<{ locale: string }>;
+
+export async function resolveLocale(params: LocaleParams): Promise<Locale> {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  return locale;
+}

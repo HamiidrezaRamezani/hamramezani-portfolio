@@ -1,0 +1,41 @@
+{
+  "name": "hamramezani-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ham Ramezani — bilingual (EN/FA) personal brand website. Next.js App Router, static-export ready, WordPress-ready content layer.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "build:export": "cross-env NEXT_OUTPUT=export next build && node scripts/verify-export.mjs",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run lint && npm run test"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@fontsource-variable/vazirmatn": "^5.3.0",
+    "@fontsource/instrument-serif": "^5.3.0",
+    "framer-motion": "^14.14.0",
+    "lucide-react": "^1.74.0",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "cross-env": "^10.1.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.6",
+    "postcss": "^8.5.33",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.0"
+  }
+}
