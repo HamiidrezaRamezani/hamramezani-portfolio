@@ -1,90 +1,49 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
-import "@fontsource-variable/inter/wght.css";
+import "@fontsource-variable/bricolage-grotesque/wght.css";
 import "@fontsource-variable/vazirmatn/wght.css";
-import "@fontsource-variable/jetbrains-mono/wght.css";
-import "@fontsource/instrument-serif/latin-400.css";
-import "@fontsource/instrument-serif/latin-400-italic.css";
 import "@/styles/globals.css";
-
-import { getContent } from "@/content";
-import { LOCALES } from "@/content/types";
-import { LOCALE_META, isLocale } from "@/i18n/config";
-import { getMessages } from "@/i18n/messages";
-import { I18nProvider } from "@/i18n/provider";
-import { localizePath } from "@/i18n/routes";
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
-import { JsonLd } from "@/components/seo/JsonLd";
-import { MotionProvider } from "@/components/ui/MotionProvider";
-import { getAlternatesMap } from "@/lib/alternates";
-import { SITE_URL, absoluteUrl } from "@/lib/site";
+import { CONTACTS } from "@/config/contacts";
+import { CONTENT } from "@/content";
+import { DIR, LOCALES, SITE_URL, absoluteUrl, isLocale } from "@/lib/site";
 
 export const dynamicParams = false;
-export function generateStaticParams() {
-  return LOCALES.map((locale) => ({ locale }));
-}
-
-export const viewport: Viewport = { themeColor: "#0B0F14", colorScheme: "dark", width: "device-width", initialScale: 1 };
+export const generateStaticParams = () => LOCALES.map((locale) => ({ locale }));
+export const viewport: Viewport = { themeColor: "#14121c", width: "device-width", initialScale: 1 };
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  const settings = await getContent().getSettings(locale);
+  const m = CONTENT[locale].meta;
+  const languages = { ...Object.fromEntries(LOCALES.map((l) => [l, absoluteUrl(`/${l}`)])), "x-default": absoluteUrl("/en") };
   return {
     metadataBase: new URL(SITE_URL),
-    applicationName: settings.siteName,
-    title: { default: settings.siteName, template: `%s — ${settings.siteName}` },
-    description: settings.description,
-    formatDetection: { telephone: false, email: false },
+    title: m.title,
+    description: m.description,
+    alternates: { canonical: absoluteUrl(`/${locale}`), languages },
     icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }] },
+    openGraph: { title: m.title, description: m.description, url: absoluteUrl(`/${locale}`), type: "website", locale: locale === "fa" ? "fa_IR" : "en_US", images: [{ url: absoluteUrl("/og.png").replace(/\/$/, ""), width: 1200, height: 630 }] },
+    twitter: { card: "summary_large_image", title: m.title, description: m.description },
   };
 }
 
 export default async function LocaleLayout({ children, params }: { children: ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-
-  const t = getMessages(locale);
-  const [settings, alternates] = await Promise.all([getContent().getSettings(locale), getAlternatesMap()]);
-  const meta = LOCALE_META[locale];
-
+  const same = Object.entries(CONTACTS).filter(([k, v]) => v && k !== "email").map(([, v]) => v);
   const person = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: settings.siteName,
-    url: absoluteUrl(localizePath(locale, "/")),
-    description: settings.description,
-    jobTitle: settings.tagline,
-    ...(settings.socials.some((s) => s.url) ? { sameAs: settings.socials.filter((s) => s.url).map((s) => s.url) } : {}),
+    "@context": "https://schema.org", "@type": "Person",
+    name: locale === "fa" ? "هام رمضانی" : "Ham Ramezani",
+    url: absoluteUrl(`/${locale}`),
+    description: CONTENT[locale].meta.description,
+    ...(same.length ? { sameAs: same } : {}),
   };
-  const website = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: settings.siteName,
-    url: absoluteUrl(localizePath(locale, "/")),
-    inLanguage: LOCALES.map((l) => LOCALE_META[l].htmlLang),
-  };
-
   return (
-    <html lang={meta.htmlLang} dir={meta.dir} suppressHydrationWarning>
-      <body id="top">
-        <I18nProvider locale={locale} messages={t} alternates={alternates}>
-          <a
-            href="#main"
-            className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[100] focus:rounded-[3px] focus:bg-ice focus:px-4 focus:py-3 focus:text-obsidian"
-          >
-            {t.nav.skip}
-          </a>
-          <MotionProvider>
-            <Header siteName={settings.siteName} />
-            <main id="main" tabIndex={-1} className="outline-none">{children}</main>
-            <Footer locale={locale} t={t} settings={settings} />
-          </MotionProvider>
-        </I18nProvider>
-        <JsonLd data={person} />
-        <JsonLd data={website} />
+    <html lang={locale} dir={DIR[locale]}>
+      <body>
+        {children}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }} />
       </body>
     </html>
   );

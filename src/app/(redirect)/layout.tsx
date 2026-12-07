@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import "@fontsource-variable/inter/wght.css";
+import "@fontsource-variable/bricolage-grotesque/wght.css";
 import "@/styles/globals.css";
 
 export const metadata = { title: "Ham Ramezani", robots: { index: false, follow: true } };

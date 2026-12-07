@@ -1,11 +1,8 @@
 import { BASE_PATH, IS_EXPORT } from "@/lib/site";
 
 /**
- * "/" has no content of its own. Static hosting cannot do server redirects, so this page:
- *  1. runs a tiny inline script that sends Persian-language browsers to /fa and everyone else to /en,
- *  2. falls back to a meta refresh to /en after 1s (no-JS), and
- *  3. shows plain links to both languages.
- * On a server/CDN with real redirect rules, point "/" there instead (see docs/DEPLOYMENT.md).
+ * "/" has no content. A tiny inline script sends Persian-language browsers to /fa and everyone else to /en;
+ * no-JS visitors get a 1s meta refresh to /en plus plain links.
  */
 export default function RootRedirect() {
   const slash = IS_EXPORT ? "/" : "";
@@ -18,10 +15,10 @@ export default function RootRedirect() {
       <link rel="canonical" href={en} />
       <script dangerouslySetInnerHTML={{ __html: script }} />
       <div>
-        <p className="font-display text-4xl">Ham Ramezani</p>
-        <p className="mt-6 flex items-center justify-center gap-6 text-lg">
-          <a lang="en" hrefLang="en" href={en} className="underline underline-offset-8">English</a>
-          <a lang="fa" hrefLang="fa" href={fa} className="underline underline-offset-8">فارسی</a>
+        <p className="text-4xl font-extrabold">Ham Ramezani</p>
+        <p className="mt-6 flex items-center justify-center gap-3">
+          <a lang="en" hrefLang="en" href={en} className="chip">English</a>
+          <a lang="fa" hrefLang="fa" href={fa} className="chip">فارسی</a>
         </p>
       </div>
     </main>
