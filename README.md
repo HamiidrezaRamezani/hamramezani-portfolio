@@ -9,7 +9,7 @@ Next.js + TypeScript + Tailwind, exported as plain static files (works on any ho
 |---|---|
 | All the words (EN + FA) | `src/content/index.ts` — cards marked `draft: true` show a small "draft" tag; remove it once you've checked the text |
 | Social / contact links | `src/config/contacts.ts` — Instagram, YouTube, website, X, LinkedIn, Telegram, WhatsApp, GitHub, email. Empty = soft "soon" bubble |
-| Photo | `public/images/portrait.jpg` (see `public/images/README.md`) |
+| Photo | `public/images/portrait.jpg` and more (all names in `public/images/README.md`) |
 
 Also replace `public/og.png` (share preview, 1200×630) and `public/icon.svg` if you like.
 

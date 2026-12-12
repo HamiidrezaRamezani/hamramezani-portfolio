@@ -10,7 +10,7 @@ import { DIR, LOCALES, SITE_URL, absoluteUrl, isLocale } from "@/lib/site";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => LOCALES.map((locale) => ({ locale }));
-export const viewport: Viewport = { themeColor: "#14121c", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#07070c", width: "device-width", initialScale: 1 };
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;

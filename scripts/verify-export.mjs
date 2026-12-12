@@ -20,7 +20,7 @@ for (const [file, lang, dir] of [["en/index.html", "en", "ltr"], ["fa/index.html
   check(/hreflang="/i.test(html), `${file}: missing hreflang`);
   check(/<h1/.test(html), `${file}: missing h1`);
 }
-for (const f of ["en/games/kalamechin/index.html", "fa/products/books/index.html", "en/loves/indie-games/index.html", "fa/skills/flutter/index.html", "404.html", "sitemap.xml", "robots.txt"]) check(existsSync(join(out, f)), `missing ${f}`);
+for (const f of ["en/projects/kalamechin/index.html", "fa/projects/mythicany/index.html", "en/about/index.html", "fa/projects/index.html", "en/loves/indie-games/index.html", "404.html", "sitemap.xml", "robots.txt"]) check(existsSync(join(out, f)), `missing ${f}`);
 const sm = read("sitemap.xml");
 if (sm) check(sm.includes("/en/") && sm.includes("/fa/"), "sitemap lacks both locales");
 
