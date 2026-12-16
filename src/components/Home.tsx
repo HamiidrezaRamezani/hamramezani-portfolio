@@ -64,7 +64,10 @@ export function Home({ locale }: { locale: Locale }) {
             <div className="grid gap-8 md:grid-cols-[1.15fr_1fr]">
               <div>
                 <p className="text-[1.08rem] leading-relaxed">{c.about.text}</p>
-                <Link href={`/${locale}/about`} className="btn-neon mt-6">{c.ui.readStory} {arrow}</Link>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <Link href={`/${locale}/about`} className="btn-neon">{c.ui.readStory} {arrow}</Link>
+                  <Link href={`/${locale}/cv`} className="pill !inline-flex !py-2.5">{c.ui.cv} {arrow}</Link>
+                </div>
               </div>
               <div className="space-y-5">
                 {([["loves", c.loves], ["sport", c.sport], ["learning", c.learning]] as const).map(([key, g]) => (

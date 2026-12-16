@@ -15,14 +15,14 @@
  *   email      you@example.com
  */
 export const CONTACTS = {
-  instagram: "",
+  instagram: "https://www.instagram.com/codingwithham",
   youtube: "",
   website: "",
   x: "",
-  linkedin: "",
+  linkedin: "https://www.linkedin.com/in/hamramezani",
   telegram: "",
   whatsapp: "",
-  github: "",
+  github: "https://github.com/HamiidrezaRamezani",
   email: "",
 } as const;
 

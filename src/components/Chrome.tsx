@@ -29,6 +29,7 @@ export function SiteHeader({ locale, path = "", wide = false }: { locale: Locale
       <nav className="flex items-center gap-2 text-sm">
         <Link href={`/${locale}/about`} className="chip hidden sm:inline-flex">{c.ui.about}</Link>
         <Link href={`/${locale}/projects`} className="chip hidden sm:inline-flex">{c.ui.projects}</Link>
+        <Link href={`/${locale}/cv`} className="chip hidden sm:inline-flex">{c.ui.cv}</Link>
         <Link href={`/${locale}#connect`} className="chip">{c.ui.connect}</Link>
         <Link href={`/${other}${path}`} hrefLang={other} lang={other} className="chip" title={c.ui.switchTo}>{other === "fa" ? "فارسی" : "EN"}</Link>
       </nav>

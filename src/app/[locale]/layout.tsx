@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import "@fontsource-variable/bricolage-grotesque/wght.css";
 import "@fontsource-variable/vazirmatn/wght.css";
+import "@fontsource-variable/inter/wght.css";
+import "@fontsource-variable/source-serif-4/wght.css";
 import "@/styles/globals.css";
 import { CONTACTS } from "@/config/contacts";
 import { CONTENT } from "@/content";

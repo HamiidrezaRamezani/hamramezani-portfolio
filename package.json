@@ -2,7 +2,7 @@
   "name": "hamramezani-site",
   "version": "1.0.0",
   "private": true,
-  "description": "Ham Ramezani \u2014 bilingual (EN/FA) personal brand website. Next.js App Router, static-export ready, WordPress-ready content layer.",
+  "description": "Ham Ramezani — bilingual (EN/FA) personal brand website. Next.js App Router, static-export ready, WordPress-ready content layer.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -14,6 +14,8 @@
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.1",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/source-serif-4": "^5.3.2",
     "@fontsource-variable/vazirmatn": "^5.3.0",
     "next": "^16.4.6",
     "react": "^19.3.1",
