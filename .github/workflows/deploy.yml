@@ -27,9 +27,20 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      # Works with no custom domain: https://<user>.github.io (repo named <user>.github.io)
+      # or https://<user>.github.io/<repo>/ (any other repo name). Both are worked out here.
+      - name: Work out site address
+        run: |
+          OWNER="${GITHUB_REPOSITORY_OWNER,,}"
+          REPO="${GITHUB_REPOSITORY#*/}"
+          if [ "${REPO,,}" = "$OWNER.github.io" ]; then
+            echo "NEXT_PUBLIC_SITE_URL=https://$OWNER.github.io" >> "$GITHUB_ENV"
+            echo "NEXT_PUBLIC_BASE_PATH=" >> "$GITHUB_ENV"
+          else
+            echo "NEXT_PUBLIC_SITE_URL=https://$OWNER.github.io" >> "$GITHUB_ENV"
+            echo "NEXT_PUBLIC_BASE_PATH=/$REPO" >> "$GITHUB_ENV"
+          fi
       - run: npm run build:export
-        env:
-          NEXT_PUBLIC_SITE_URL: https://hamramezani.com
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

@@ -38,6 +38,9 @@ If the files live in a sub-folder, set `NEXT_PUBLIC_BASE_PATH=/folder` first; se
 1. Create a repository on GitHub and push this folder to the `main` branch.
 2. Repository → **Settings → Pages → Source: GitHub Actions**.
 3. Every push to `main` now builds and publishes the site (`.github/workflows/deploy.yml`).
-4. Custom domain: in Settings → Pages enter `hamramezani.com` (the `CNAME` file is already included), then at your domain registrar add
-   four `A` records for `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`, and a `CNAME` record `www` → `<your-github-username>.github.io`. Tick "Enforce HTTPS" once it appears.
-   (Without a custom domain the site lives at `https://<user>.github.io/<repo>/` — then set `NEXT_PUBLIC_BASE_PATH=/<repo>` in the workflow.)
+4. The address is worked out automatically by the workflow:
+   * repo named `<user>.github.io` → `https://<user>.github.io/`
+   * any other repo (e.g. `hamramezani-portfolio`) → `https://<user>.github.io/<repo>/`
+5. Later, with a custom domain: put the domain in a `public/CNAME` file, set it in Settings → Pages, and change the workflow to `NEXT_PUBLIC_SITE_URL=https://yourdomain` with an empty base path.
+
+Note: GitHub Pages on a **private** repo needs a paid GitHub plan; on the free plan make the repo public.
